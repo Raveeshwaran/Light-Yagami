@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>キラ — 新世界の神</title>
+<title>KIRA — God of the New World</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@400;700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #050404;
@@ -16,10 +16,10 @@
     --blood: #c1121f;
     --blood-hot: #ff2a2a;
     --ember: #ff7a1a;
-    --brush: "Yuji Syuku", serif;
-    --mincho: "Shippori Mincho B1", serif;
-    --heavy: "Dela Gothic One", sans-serif;
-    --gothic: "Zen Kaku Gothic New", sans-serif;
+    --brush: "Cinzel Decorative", serif;
+    --mincho: "Cormorant Garamond", serif;
+    --heavy: "Cinzel", serif;
+    --gothic: "Josefin Sans", sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: var(--ink); }
@@ -223,26 +223,49 @@
   @media (prefers-reduced-motion: reduce) {
     .grain, .loader-kanji, .scroll-hint i { animation: none; }
   }
+
+  /* ---------- English typography fit ---------- */
+  .loader-kanji { font-size: clamp(52px, 12vw, 130px); font-weight: 900; letter-spacing: .06em; }
+  .hero-title .kira { font-size: clamp(86px, 22vw, 320px); font-weight: 900; }
+  .hero-title .sub { font-style: italic; font-size: clamp(18px, 2.4vw, 32px); letter-spacing: .3em; padding-left: .3em; }
+  .plan .jp { font-size: clamp(44px, 9vw, 140px); font-weight: 900; line-height: 1.15; padding: 0 16px; }
+  .vert-side.l { letter-spacing: .2em; }
+  .vert-side.r, .watching { letter-spacing: .25em; }
+  .chapter b, .eyes-label b { font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); letter-spacing: .04em; }
+  .rules-wrap { flex-direction: column; justify-content: center; width: min(44vw, 580px); gap: clamp(14px, 2.6vh, 28px); }
+  .rule { writing-mode: horizontal-tb; align-items: baseline; }
+  .rule .num { flex: 0 0 2.4em; }
+  .rule .jp { font-size: clamp(17px, min(1.7vw, 2.9vh), 25px); line-height: 1.4; letter-spacing: .02em; }
+  .rule.first .jp { font-size: clamp(20px, min(2.2vw, 3.6vh), 32px); font-style: italic; }
+  .dark-hint { width: 100%; }
+  .dark-hint .jp { letter-spacing: .1em; padding-left: .1em; }
+  .dark-copy .big { font-size: clamp(34px, 5.5vw, 84px); font-weight: 700; line-height: 1.2; }
+  @media (max-width: 760px) {
+    .rules-wrap { width: auto; top: 58%; justify-content: center; }
+    .rule .jp { font-size: clamp(15px, 2.3vh, 18px); }
+    .rule.first .jp { font-size: clamp(17px, 2.7vh, 21px); }
+    .nav-meta { font-size: 9px; letter-spacing: .25em; }
+  }
 </style>
 </head>
 <body class="loading">
 
 <div class="loader" id="loader">
   <div class="loader-inner">
-    <div class="loader-kanji">死</div>
+    <div class="loader-kanji">DEATH</div>
     <div class="loader-bar"><i id="loadBar"></i></div>
-    <div class="loader-txt" id="loadTxt">ノートを開いている… 0%</div>
+    <div class="loader-txt" id="loadTxt">Opening the Note… 0%</div>
   </div>
 </div>
 
 <div class="grain" aria-hidden="true"></div>
 
 <header class="nav">
-  <div class="logo">デスノート</div>
-  <div class="nav-meta">新世界の神</div>
+  <div class="logo">Death Note</div>
+  <div class="nav-meta">GOD OF THE NEW WORLD</div>
 </header>
 
-<div class="side-progress" aria-hidden="true"><span>審判</span><div class="track"><i id="progressBar"></i></div><span id="progressNum">01</span></div>
+<div class="side-progress" aria-hidden="true"><span>JUDGMENT</span><div class="track"><i id="progressBar"></i></div><span id="progressNum">01</span></div>
 
 <main>
   <!-- ================= 01 · KIRA LAUGHS ================= -->
@@ -256,25 +279,23 @@
 
       <div class="hero-title" id="heroTitle">
         <div>
-          <div class="kira">キラ</div>
-          <div class="sub">新世界の神</div>
-          <div class="en">THE GOD OF THE NEW WORLD</div>
+          <div class="kira">KIRA</div>
+          <div class="sub">God of the New World</div>
         </div>
       </div>
 
-      <div class="vert-side l" id="vertL">この世界は、腐っている。</div>
-      <div class="vert-side r">第一章 ・ 嘲笑</div>
+      <div class="vert-side l" id="vertL">This world is rotten.</div>
+      <div class="vert-side r">CHAPTER I · THE MOCKERY</div>
 
       <div class="plan" id="plan">
         <div class="plan-inner">
-          <div class="jp">計画通り</div>
-          <div class="en">JUST AS PLANNED</div>
+          <div class="jp">Just as Planned</div>
         </div>
       </div>
 
       <div class="flash" id="flash"></div>
 
-      <div class="scroll-hint" id="scrollHint">スクロール<i></i></div>
+      <div class="scroll-hint" id="scrollHint">SCROLL<i></i></div>
     </div>
   </section>
 
@@ -283,9 +304,9 @@
     <div class="stage">
       <canvas class="seq"></canvas>
       <div class="shade vignette"></div>
-      <div class="eyes-label">第二章 ・ SURVEILLANCE<b>監視</b></div>
-      <div class="watching">いつも<span>見ている</span>ぞ</div>
-      <div class="look-hint">左<div class="rail"><i class="dot" id="lookDot"></i></div>右</div>
+      <div class="eyes-label">CHAPTER II · SURVEILLANCE<b>The Watcher</b></div>
+      <div class="watching">I am always <span>watching</span> you</div>
+      <div class="look-hint">LEFT<div class="rail"><i class="dot" id="lookDot"></i></div>RIGHT</div>
     </div>
   </section>
 
@@ -293,14 +314,14 @@
   <section id="rules" class="pin" data-frames="note" data-count="70">
     <div class="stage">
       <canvas class="seq"></canvas>
-      <div class="chapter">第三章 ・ HOW TO USE<b>ノートの掟</b></div>
+      <div class="chapter">CHAPTER III · HOW TO USE<b>Laws of the Note</b></div>
 
       <div class="rules-wrap">
-        <div class="rule first"><span class="num">壱</span><p class="jp">このノートに名前を書かれた人間は死ぬ。</p><p class="en">The human whose name is written in this note shall die.</p></div>
-        <div class="rule"><span class="num">弐</span><p class="jp">書く人物の顔が頭に入っていないと効果はない。</p><p class="en">This note will not take effect unless the writer has the person's face in mind.</p></div>
-        <div class="rule"><span class="num">参</span><p class="jp">名前の後に四十秒以内に死因を書くと、その通りになる。</p><p class="en">If the cause of death is written within 40 seconds, it will happen.</p></div>
-        <div class="rule"><span class="num">肆</span><p class="jp">死因を書かなければ、全てが心臓麻痺となる。</p><p class="en">If the cause of death is not specified, the person will simply die of a heart attack.</p></div>
-        <div class="rule"><span class="num">伍</span><p class="jp">このノートは人間界の地に着いた時点から人間界の物となる。</p><p class="en">This note shall become the property of the human world once it touches the ground of the human world.</p></div>
+        <div class="rule first"><span class="num">I</span><p class="jp">The human whose name is written in this note shall die.</p></div>
+        <div class="rule"><span class="num">II</span><p class="jp">This note will not take effect unless the writer has the person's face in mind.</p></div>
+        <div class="rule"><span class="num">III</span><p class="jp">If the cause of death is written within 40 seconds, it will happen.</p></div>
+        <div class="rule"><span class="num">IV</span><p class="jp">If the cause of death is not specified, the person will simply die of a heart attack.</p></div>
+        <div class="rule"><span class="num">V</span><p class="jp">This note shall become the property of the human world once it touches the ground of the human world.</p></div>
       </div>
 
       <div class="how-to">RULE <span id="ruleNum">01</span> / 05</div>
@@ -314,9 +335,9 @@
       <i class="shini-eye" data-x="0.5887" data-y="0.2150"></i>
       <i class="shini-eye" data-x="0.6608" data-y="0.2339"></i>
       <canvas id="fog"></canvas>
-      <div class="dark-label">第四章 ・ 闇の中</div>
-      <div class="dark-hint"><div class="jp">闇を照らせ</div><div class="en">MOVE TO SEE WHO IS WATCHING</div></div>
-      <div class="dark-copy"><div class="big">人間って、<br><em>面白！！</em></div><div class="who">死神リューク ・ RYUK — “HUMANS ARE SO INTERESTING”</div></div>
+      <div class="dark-label">CHAPTER IV · INTO THE DARK</div>
+      <div class="dark-hint"><div class="jp">Light the Dark</div><div class="en">MOVE TO SEE WHO IS WATCHING</div></div>
+      <div class="dark-copy"><div class="big">Humans are<br><em>so interesting!!</em></div><div class="who">RYUK · THE SHINIGAMI</div></div>
       <i class="ghost" id="ghost"></i>
     </div>
   </section>
@@ -352,7 +373,7 @@
       img.onload = img.onerror = () => {
         const pct = Math.round(++loaded / total * 100);
         loadBar.style.width = pct + "%";
-        loadTxt.textContent = "ノートを開いている… " + pct + "%";
+        loadTxt.textContent = "Opening the Note… " + pct + "%";
         res();
       };
       img.src = `assets/${sec.name}/${pad(i + 1)}.jpg`;
